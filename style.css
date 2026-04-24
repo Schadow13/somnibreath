@@ -1,0 +1,278 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #21262d;
+    --accent: #7c9ef5;
+    --accent-hold: #b08aed;
+    --accent-exhale: #5bc4a6;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --circle-idle: #21262d;
+    --glow-inhale: rgba(124, 158, 245, 0.35);
+    --glow-hold: rgba(176, 138, 237, 0.35);
+    --glow-exhale: rgba(91, 196, 166, 0.35);
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 2rem 1.5rem;
+    max-width: 420px;
+    width: 100%;
+}
+
+header {
+    text-align: center;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+}
+
+.subtitle {
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* ── Circle ── */
+.circle-container {
+    position: relative;
+    width: 220px;
+    height: 220px;
+}
+
+.circle {
+    position: absolute;
+    inset: 10px;
+    border-radius: 50%;
+    background: var(--circle-idle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.6s ease, box-shadow 0.6s ease, transform 0.1s ease;
+    will-change: transform, box-shadow;
+}
+
+.circle.phase-inhale {
+    background: rgba(124, 158, 245, 0.12);
+    box-shadow: 0 0 60px var(--glow-inhale), inset 0 0 30px var(--glow-inhale);
+}
+
+.circle.phase-hold {
+    background: rgba(176, 138, 237, 0.12);
+    box-shadow: 0 0 60px var(--glow-hold), inset 0 0 30px var(--glow-hold);
+}
+
+.circle.phase-exhale {
+    background: rgba(91, 196, 166, 0.12);
+    box-shadow: 0 0 60px var(--glow-exhale), inset 0 0 30px var(--glow-exhale);
+}
+
+.circle-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    user-select: none;
+}
+
+.phase-label {
+    font-size: 1.3rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--text);
+}
+
+.timer {
+    font-size: 2.4rem;
+    font-weight: 200;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+    min-height: 2.8rem;
+    line-height: 1;
+}
+
+/* ── SVG Progress Ring ── */
+.progress-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.progress-track {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 3;
+}
+
+.progress-fill {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 565.49; /* 2π × 90 */
+    stroke-dashoffset: 565.49;
+    transition: stroke 0.6s ease;
+}
+
+.progress-fill.phase-inhale  { stroke: var(--accent); }
+.progress-fill.phase-hold    { stroke: var(--accent-hold); }
+.progress-fill.phase-exhale  { stroke: var(--accent-exhale); }
+
+/* ── Phase cards ── */
+.cycle-info {
+    display: flex;
+    gap: 1rem;
+}
+
+.phase-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.75rem 1.25rem;
+    min-width: 80px;
+}
+
+.phase-duration {
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--accent);
+}
+
+.phase-name {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+}
+
+/* ── Cycle counter ── */
+.cycle-counter {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+}
+
+/* ── Controls ── */
+.controls {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn {
+    padding: 0.75rem 2.5rem;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-start {
+    background: var(--accent);
+    color: #0d1117;
+}
+
+.btn-stop {
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+}
+
+.btn:hover { opacity: 0.85; }
+
+.hidden { display: none !important; }
+
+/* ── Voice toggle ── */
+.voice-toggle {
+    display: flex;
+    align-items: center;
+}
+
+.toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+}
+
+.toggle-label input { display: none; }
+
+.toggle-track {
+    position: relative;
+    width: 36px;
+    height: 20px;
+    background: var(--border);
+    border-radius: 20px;
+    transition: background 0.25s;
+    flex-shrink: 0;
+}
+
+.toggle-track::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    transition: transform 0.25s, background 0.25s;
+}
+
+.toggle-label input:checked + .toggle-track {
+    background: var(--accent);
+}
+
+.toggle-label input:checked + .toggle-track::after {
+    transform: translateX(16px);
+    background: #fff;
+}
+
+/* ── Scale animation (JS-driven via inline style) ── */
+.circle.animating {
+    transition: transform var(--anim-duration, 1s) ease-in-out,
+                background 0.6s ease,
+                box-shadow 0.6s ease;
+}

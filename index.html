@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somnibreath — Respiration 4-7-8</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>Somnibreath</h1>
+            <p class="subtitle">Technique de respiration 4-7-8</p>
+        </header>
+
+        <main>
+            <div class="circle-container">
+                <div class="circle" id="circle">
+                    <div class="circle-inner">
+                        <span class="phase-label" id="phaseLabel">Prêt</span>
+                        <span class="timer" id="timer"></span>
+                    </div>
+                </div>
+                <svg class="progress-ring" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="progress-track" cx="100" cy="100" r="90"/>
+                    <circle class="progress-fill" id="progressFill" cx="100" cy="100" r="90"/>
+                </svg>
+            </div>
+
+            <div class="cycle-info">
+                <div class="phase-card">
+                    <span class="phase-duration">4s</span>
+                    <span class="phase-name">Inspirez</span>
+                </div>
+                <div class="phase-card">
+                    <span class="phase-duration">7s</span>
+                    <span class="phase-name">Bloquez</span>
+                </div>
+                <div class="phase-card">
+                    <span class="phase-duration">8s</span>
+                    <span class="phase-name">Expirez</span>
+                </div>
+            </div>
+
+            <div class="cycle-counter">
+                Cycle <span id="cycleCount">0</span> / <span id="cycleTarget">4</span>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-start" id="startBtn">Commencer</button>
+                <button class="btn btn-stop hidden" id="stopBtn">Arrêter</button>
+            </div>
+
+            <div class="voice-toggle">
+                <label class="toggle-label">
+                    <input type="checkbox" id="voiceToggle" checked>
+                    <span class="toggle-track"></span>
+                    Guidage vocal
+                </label>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
