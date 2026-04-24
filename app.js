@@ -1,18 +1,21 @@
 'use strict';
 
 // ── DOM refs ──────────────────────────────────────────────────────────────────
-const circle      = document.getElementById('circle');
-const phaseLabel  = document.getElementById('phaseLabel');
-const timerEl     = document.getElementById('timer');
+const circle       = document.getElementById('circle');
+const phaseLabel   = document.getElementById('phaseLabel');
+const timerEl      = document.getElementById('timer');
 const progressFill = document.getElementById('progressFill');
-const startBtn    = document.getElementById('startBtn');
-const stopBtn     = document.getElementById('stopBtn');
-const cycleCountEl = document.getElementById('cycleCount');
+const startBtn     = document.getElementById('startBtn');
+const stopBtn      = document.getElementById('stopBtn');
+const cycleCountEl  = document.getElementById('cycleCount');
 const cycleTargetEl = document.getElementById('cycleTarget');
-const voiceToggle = document.getElementById('voiceToggle');
+const voiceToggle  = document.getElementById('voiceToggle');
+const durationInput = document.getElementById('duration');
+const timeLabelEl  = document.getElementById('timeLabel');
+const infoBox      = document.getElementById('info-scientifique');
 
 // ── Config ────────────────────────────────────────────────────────────────────
-const CYCLES_TARGET = 4;
+const CYCLE_DURATION = 19; // 4 + 7 + 8 seconds
 const PHASES = [
     { name: 'Inspirez', duration: 4, cls: 'phase-inhale', scale: 1.12 },
     { name: 'Bloquez',  duration: 7, cls: 'phase-hold',   scale: 1.12 },
@@ -22,12 +25,13 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * 90; // 565.49
 const IDLE_SCALE = 1.0;
 
 // ── State ─────────────────────────────────────────────────────────────────────
-let running      = false;
-let timeoutIds   = [];
-let intervalId   = null;
-let cycleCount   = 0;
-let phaseStart   = 0;
-let currentPhase = null;
+let running       = false;
+let timeoutIds    = [];
+let intervalId    = null;
+let cycleCount    = 0;
+let cyclesTarget  = 4;
+let phaseStart    = 0;
+let currentPhase  = null;
 
 // ── Speech ────────────────────────────────────────────────────────────────────
 const synth = window.speechSynthesis;
@@ -119,7 +123,7 @@ function runCycle(onComplete) {
 function nextCycle() {
     if (!running) return;
 
-    if (cycleCount >= CYCLES_TARGET) {
+    if (cycleCount >= cyclesTarget) {
         finish();
         return;
     }
@@ -130,10 +134,11 @@ function nextCycle() {
 }
 
 function start() {
+    cyclesTarget = Math.max(1, Math.floor(durationInput.value * 60 / CYCLE_DURATION));
     running = true;
     cycleCount = 0;
     cycleCountEl.textContent = 0;
-    cycleTargetEl.textContent = CYCLES_TARGET;
+    cycleTargetEl.textContent = cyclesTarget;
     startBtn.classList.add('hidden');
     stopBtn.classList.remove('hidden');
     startTicker();
@@ -165,9 +170,23 @@ function finish() {
     stopBtn.classList.add('hidden');
 }
 
+// ── Recommendation ────────────────────────────────────────────────────────────
+function updateInfo(exercice) {
+    if (exercice === '478') {
+        infoBox.textContent = 'Recommandation : Limitez à 4-8 cycles (environ 3 min). Étude : Vierra et al. (2022).';
+    } else {
+        infoBox.textContent = 'Recommandation : 5 minutes pour un effet optimal sur le cortisol. Étude : Lehrer et al. (2000).';
+    }
+}
+
 // ── Event listeners ───────────────────────────────────────────────────────────
 startBtn.addEventListener('click', start);
 stopBtn.addEventListener('click', stop);
 
-// Initialise ring to empty
+durationInput.addEventListener('input', function () {
+    timeLabelEl.textContent = this.value + ' minutes';
+});
+
+// Initialise ring to empty and show recommendation
 setProgress(0);
+updateInfo('478');
